@@ -8,7 +8,7 @@ export interface LocalContext
 	extends CommandContext,
 		StricliAutoCompleteContext {
 	readonly process: NodeJS.Process;
-	// ...
+	readonly console: Console;
 }
 
 export function buildContext(process: NodeJS.Process): LocalContext {
@@ -17,5 +17,6 @@ export function buildContext(process: NodeJS.Process): LocalContext {
 		os,
 		fs,
 		path,
+		console,
 	};
 }

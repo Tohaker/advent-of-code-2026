@@ -28,3 +28,6 @@ jspm_packages/
 
 *.tsbuildinfo
 dist
+
+# Don't save inputs (TODO: figure this out for CI)
+*.txt
