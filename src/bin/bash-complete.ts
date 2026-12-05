@@ -4,6 +4,7 @@ import { app } from "../app";
 import { buildContext } from "../context";
 
 const inputs = process.argv.slice(3);
+// biome-ignore lint/complexity/useLiteralKeys: TypeScript wants it this way
 if (process.env["COMP_LINE"]?.endsWith(" ")) {
 	inputs.push("");
 }

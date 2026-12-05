@@ -1,6 +1,10 @@
 import { join } from "node:path";
 
-process.loadEnvFile();
+try {
+	process.loadEnvFile();
+} catch {
+	console.warn(".env file not found, falling back to process.env");
+}
 
 const inputBase = new URL("https://adventofcode.com");
 
