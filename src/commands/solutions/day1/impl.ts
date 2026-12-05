@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 import type { LocalContext } from "../../../context";
+import { fetchInput } from "../../../utils/input";
 
 type Day1CommandFlags = {
-	input: string;
+	input?: string;
 };
 
-const parseInput = (input: string) =>
-	readFileSync(input)
-		.toString()
+const parseInput = async (input?: string) =>
+	(input ? readFileSync(input).toString() : await fetchInput("1"))
+		.trim()
 		.split("\n")
 		.map((l) => parseInt(l, 10));
 
@@ -40,7 +41,7 @@ export async function part1(
 	this: LocalContext,
 	flags: Day1CommandFlags,
 ): Promise<void> {
-	const ids = parseInput(flags.input);
+	const ids = await parseInput(flags.input);
 	const idFrequencies = getIdFrequencies(ids);
 	const sortedFrequencies = sortFrequencies(idFrequencies, "desc");
 
@@ -51,7 +52,7 @@ export async function part2(
 	this: LocalContext,
 	flags: Day1CommandFlags,
 ): Promise<void> {
-	const ids = parseInput(flags.input);
+	const ids = await parseInput(flags.input);
 	const idFrequencies = getIdFrequencies(ids);
 	const sortedFrequencies = sortFrequencies(idFrequencies, "asc");
 

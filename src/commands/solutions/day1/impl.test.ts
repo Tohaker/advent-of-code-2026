@@ -27,7 +27,6 @@ describe("Day1", () => {
 76`;
 
 	const exampleInputFilename = resolve(__dirname, "example.txt");
-	const realInputFilename = resolve(__dirname, "input.txt");
 
 	const context = buildContextForTest();
 
@@ -52,7 +51,7 @@ describe("Day1", () => {
 		});
 
 		it("should find the most common IDs in the real input", async () => {
-			await part1.call(context, { input: realInputFilename });
+			await part1.call(context, {});
 			const expected = 236505828;
 
 			expect(context.console.log).toHaveBeenCalledWith(expected);
@@ -68,7 +67,7 @@ describe("Day1", () => {
 		});
 
 		it("should find the least common IDs in the real input", async () => {
-			await part2.call(context, { input: realInputFilename });
+			await part2.call(context, {});
 			const expected = 275757876;
 
 			expect(context.console.log).toHaveBeenCalledWith(expected);
