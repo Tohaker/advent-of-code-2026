@@ -21,7 +21,7 @@
 		"prepublishOnly": "npm run build",
 		"postinstall": "aoc install",
 		"format": "biome check --write .",
-        "format:check": "biome check .",
+		"format:check": "biome check .",
 		"start": "node dist/cli.js"
 	},
 	"tsup": {

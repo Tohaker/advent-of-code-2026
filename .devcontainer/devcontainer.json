@@ -6,10 +6,7 @@
 	"image": "mcr.microsoft.com/devcontainers/typescript-node:5-26-trixie",
 	"customizations": {
 		"vscode": {
-			"extensions": [
-				"biomejs.biome",
-				"github.vscode-github-actions"
-			]
+			"extensions": ["biomejs.biome", "github.vscode-github-actions"]
 		}
 	}
 

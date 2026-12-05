@@ -23,5 +23,8 @@ coverage
 node_modules/
 jspm_packages/
 
+# Secrets
+.env
+
 *.tsbuildinfo
 dist

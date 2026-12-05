@@ -1,0 +1,25 @@
+import { join } from "node:path";
+
+process.loadEnvFile();
+
+const inputBase = new URL("https://adventofcode.com");
+
+export const fetchInput = async (day: string) => {
+	const sessionCookie = process.env["SESSION"];
+
+	if (!sessionCookie) {
+		throw new Error("SESSION environment variable missing");
+	}
+
+	const inputPath = join("2026", "day", day, "input");
+
+	const data = await fetch(new URL(inputPath, inputBase), {
+		method: "GET",
+		headers: {
+			Cookie: `session=${sessionCookie}`,
+			"User-Agent": "Tohaker/advent-of-code-2026 Thank you Eric!",
+		},
+	});
+
+	return data.text();
+};

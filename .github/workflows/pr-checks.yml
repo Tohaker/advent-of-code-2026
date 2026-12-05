@@ -25,4 +25,5 @@ jobs:
 
       - name: Run ${{ matrix.command }}
         run: npm run ${{ matrix.command }}
-        
+        env:
+          SESSION: ${{ secrets.SESSION }}
