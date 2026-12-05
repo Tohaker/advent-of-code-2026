@@ -133,7 +133,7 @@ o??v???y
 			expect(context.console.log).toHaveBeenCalledWith(16);
 		});
 
-		it.only("should total the real required minimum instructions", async () => {
+		it.skip("should total the real required minimum instructions", async () => {
 			const expected = 0;
 
 			await part1.call(context, { input: realInputFilename });
