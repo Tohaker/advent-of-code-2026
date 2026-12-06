@@ -1,7 +1,7 @@
 import { existsSync, unlinkSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { part1, part2 } from "./impl";
 import { buildContextForTest } from "../../../../test/utils";
+import { part1, part2 } from "./impl";
 
 describe("Day 2", () => {
 	beforeEach(() => {
@@ -13,7 +13,6 @@ describe("Day 2", () => {
 	});
 
 	const exampleInputFilename = resolve(__dirname, "example.txt");
-	const realInputFilename = resolve(__dirname, "input.txt");
 
 	const context = buildContextForTest();
 
@@ -49,7 +48,7 @@ describe("Day 2", () => {
 		it("should calculate distance travelled for the real input", async () => {
 			const expected = 3582;
 
-			await part1.call(context, { input: realInputFilename });
+			await part1.call(context, {});
 
 			expect(context.console.log).toHaveBeenCalledWith(expected);
 		});
@@ -87,7 +86,7 @@ describe("Day 2", () => {
 		it("should calculate maximum possible distance for the real input", async () => {
 			const expected = 5695;
 
-			await part2.call(context, { input: realInputFilename });
+			await part2.call(context, {});
 
 			expect(context.console.log).toHaveBeenCalledWith(expected);
 		});

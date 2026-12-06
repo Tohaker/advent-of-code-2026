@@ -1,9 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { LocalContext } from "../../../context";
-
-export type CommandFlags = {
-	input: string;
-};
+import type { CommandFlags } from "../../../utils/flags";
+import { fetchInput } from "../../../utils/input";
 
 class ColourNode {
 	readonly colour: string;
@@ -45,7 +43,11 @@ export async function part1(
 	this: LocalContext,
 	flags: CommandFlags,
 ): Promise<void> {
-	const instructions = readFileSync(flags.input, "utf-8").toString().split("");
+	const input = flags.input
+		? readFileSync(flags.input, "utf-8").toString()
+		: await fetchInput("2");
+
+	const instructions = input.split("");
 
 	let distance = 0;
 	let currentColour = red;
@@ -64,7 +66,11 @@ export async function part2(
 	this: LocalContext,
 	flags: CommandFlags,
 ): Promise<void> {
-	const instructions = readFileSync(flags.input, "utf-8").toString().split("");
+	const input = flags.input
+		? readFileSync(flags.input, "utf-8").toString()
+		: await fetchInput("2");
+
+	const instructions = input.split("");
 
 	// Reorganise instructions in reverse-linked order
 	const instructionMap = instructions.reduce<Map<string, number>>(
