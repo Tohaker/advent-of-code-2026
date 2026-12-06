@@ -134,7 +134,6 @@ const ex17 = `
 describe("Day 3", () => {
 	const context = buildContextForTest();
 	const exampleInputFilename = resolve(__dirname, "example.txt");
-	const realInputFilename = resolve(__dirname, "input.txt");
 
 	beforeEach(() => {
 		vi.resetAllMocks();
@@ -170,7 +169,7 @@ describe("Day 3", () => {
 		it("should count the number of squares of trees in the real input", async () => {
 			const expected = 345;
 
-			await part1.call(context, { input: realInputFilename });
+			await part1.call(context, {});
 
 			expect(context.console.log).toHaveBeenCalledWith(expected);
 		});
@@ -182,10 +181,10 @@ describe("Day 3", () => {
 			{ input: ex11, expected: 1 },
 			{ input: ex12, expected: 1 },
 			{ input: ex13, expected: 1 },
-			// { input: ex14, expected: 6 },
-			// { input: ex15, expected: 6 },
-			// { input: ex16, expected: 5 },
-			// { input: ex17, expected: 196 },
+			{ input: ex14, expected: 6 },
+			{ input: ex15, expected: 6 },
+			{ input: ex16, expected: 5 },
+			{ input: ex17, expected: 196 },
 		])(
 			"should count the number of squares of trees",
 			async ({ input, expected }) => {
@@ -200,7 +199,7 @@ describe("Day 3", () => {
 		it.skip("should count the number of squares of trees in the real input", async () => {
 			const expected = 345;
 
-			await part2.call(context, { input: realInputFilename });
+			await part2.call(context, {});
 
 			expect(context.console.log).toHaveBeenCalledWith(expected);
 		});

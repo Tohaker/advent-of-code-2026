@@ -1,7 +1,9 @@
 /** biome-ignore-all lint/style/noNonNullAssertion: We assert them in a different way */
 import { readFileSync } from "node:fs";
 import { Combination } from "js-combinatorics";
-import type { CommonCommandFlags, LocalContext } from "../../../context";
+import type { LocalContext } from "../../../context";
+import type { CommandFlags } from "../../../utils/flags";
+import { fetchInput } from "../../../utils/input";
 
 interface Coordinate {
 	x: number;
@@ -31,9 +33,13 @@ const findTrees = (input: string): Coordinate[] => {
 
 export async function part1(
 	this: LocalContext,
-	flags: CommonCommandFlags,
+	flags: CommandFlags,
 ): Promise<void> {
-	const trees = findTrees(readFileSync(flags.input, "utf-8"));
+	const input = flags.input
+		? readFileSync(flags.input, "utf-8")
+		: await fetchInput("3");
+
+	const trees = findTrees(input);
 
 	// Plan:
 	// - Find trees on the same line.
@@ -91,9 +97,13 @@ const sortCoordinates = (a: Coordinate, b: Coordinate): number => {
 
 export async function part2(
 	this: LocalContext,
-	flags: CommonCommandFlags,
+	flags: CommandFlags,
 ): Promise<void> {
-	const trees = findTrees(readFileSync(flags.input, "utf-8"));
+	const input = flags.input
+		? readFileSync(flags.input, "utf-8")
+		: await fetchInput("3");
+
+	const trees = findTrees(input);
 
 	// Plan:
 	// - Find combinations of two tree
