@@ -8,7 +8,6 @@ type Day1CommandFlags = {
 
 const parseInput = async (input?: string) =>
 	(input ? readFileSync(input).toString() : await fetchInput("1"))
-		.trim()
 		.split("\n")
 		.map((l) => parseInt(l, 10));
 

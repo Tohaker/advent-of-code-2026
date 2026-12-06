@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { buildContextForTest } from "../../../../test/utils";
 import { part1, part2 } from "./impl";
 
-describe("Day1", () => {
+describe("Day 1", () => {
 	const exampleInput = `57
 57
 55

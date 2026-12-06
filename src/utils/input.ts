@@ -9,6 +9,7 @@ try {
 const inputBase = new URL("https://adventofcode.com");
 
 export const fetchInput = async (day: string) => {
+	// biome-ignore lint/complexity/useLiteralKeys: TypeScript doesn't agree here
 	const sessionCookie = process.env["SESSION"];
 
 	if (!sessionCookie) {
@@ -25,5 +26,5 @@ export const fetchInput = async (day: string) => {
 		},
 	});
 
-	return data.text();
+	return data.text().then((t) => t.trim());
 };
