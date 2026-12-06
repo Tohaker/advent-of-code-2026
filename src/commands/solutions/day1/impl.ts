@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { LocalContext } from "../../../context";
-import { fetchInput } from "../../../utils/input";
 import type { CommandFlags } from "../../../utils/flags";
+import { fetchInput } from "../../../utils/input";
 
 const parseInput = async (input?: string) =>
 	(input ? readFileSync(input).toString() : await fetchInput("1"))
