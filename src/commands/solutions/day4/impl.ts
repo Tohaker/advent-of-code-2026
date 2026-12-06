@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { Permutation, PowerSet } from "js-combinatorics";
-import type { CommonCommandFlags, LocalContext } from "../../../context";
+import type { LocalContext } from "../../../context";
+import type { CommandFlags } from "../../../utils/flags";
+import { fetchInput } from "../../../utils/input";
 
 export const checkInstructionMatches = (
 	instructions: string[],
@@ -48,11 +50,13 @@ export const findMinimumInstructions = (barcode: string[]): number => {
 
 export async function part1(
 	this: LocalContext,
-	flags: CommonCommandFlags,
+	flags: CommandFlags,
 ): Promise<void> {
-	const barcodes = readFileSync(flags.input, "utf-8")
-		.split("\n")
-		.map((b) => b.split(""));
+	const input = flags.input
+		? readFileSync(flags.input, "utf-8")
+		: await fetchInput("4");
+
+	const barcodes = input.split("\n").map((b) => b.split(""));
 
 	this.console.log(
 		barcodes.reduce(

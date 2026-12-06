@@ -10,7 +10,6 @@ import {
 describe("Day 4", () => {
 	const context = buildContextForTest();
 	const exampleInputFilename = resolve(__dirname, "example.txt");
-	const realInputFilename = resolve(__dirname, "input.txt");
 
 	beforeEach(() => {
 		vi.resetAllMocks();
@@ -133,10 +132,10 @@ o??v???y
 			expect(context.console.log).toHaveBeenCalledWith(16);
 		});
 
-		it.skip("should total the real required minimum instructions", async () => {
+		it("should total the real required minimum instructions", async () => {
 			const expected = 0;
 
-			await part1.call(context, { input: realInputFilename });
+			await part1.call(context, {});
 
 			expect(context.console.log).toHaveBeenCalledWith(expected);
 		});
